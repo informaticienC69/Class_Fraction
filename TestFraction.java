@@ -6,7 +6,7 @@ class Fraction {
 
  Fraction( int nu, int den ){
 		num = nu;
-		if (den !=0) deno= den;
+		setDeno(den);
 		}
 	
 	public int getNum() { return num; }
@@ -18,6 +18,8 @@ class Fraction {
 	public void setDeno( int deno){
 		if (deno !=0) this.deno= deno;	
 	}
+
+	// -void afficher() pour l'affichage sous la forme "num/den" ou "num" si den=1;
 	 public void afficher(){
 		 if(deno==1){
 			 System.out.println(" Fraction est : " + num);
@@ -56,14 +58,20 @@ public Fraction fois( Fraction f){
 //-Fraction divise(Fraction) pour la division de deux fractions
 
 public Fraction divise(Fraction f){
-	int newNum = this.num * f.deno;
-	int newDeno = this.deno * f.num;
-	return new Fraction(newNum, newDeno);
+	//int newNum = this.num * f.deno;
+	//int newDeno = this.deno * f.num;
+     if (f.num == 0) {
+		return null;
+	}
+	return this.fois(f.inverse());
 }
 
 //Fraction inverse() pour l'inversion d'une fraction.
 
 public Fraction inverse( ){
+	if (this.num == 0) {
+		return null;
+	}
 	 return new Fraction (this.deno, this.num);
 }
 
@@ -82,8 +90,17 @@ public class TestFraction{
 		System.out.println("Le produit de f1 et f2 est : ");
 		f1.fois(f2).afficher();
 		System.out.println("La division de f1 et f2 est : ");
-		f1.divise(f2).afficher();
-		System.out.println("L'inverse de f1 est : ");
-		f1.inverse().afficher();
+
+		if(f1.inverse(f2) != null) {
+			f1.divise(f2).afficher();
+		} else {
+			System.out.println("La division de f1 par f2 n'est pas possible : ");
 		}
+				
+		if (f1.inverse() != null) {
+			f1.inverse().afficher();
+			} else {
+				System.out.println("L'inverse de f1 n'est pas possible : ");
+		}
+}
 }
